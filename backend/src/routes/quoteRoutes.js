@@ -19,7 +19,7 @@ router.post('/', async (req, res) => {
     
     const filename = `cotizacion_${Date.now()}.pdf`
     fs.writeFileSync(path.join(pdfsDir, filename), pdfBuffer)
-    const pdfUrl = `${req.protocol}://${req.get('host')}/pdfs/${filename}`
+    const pdfUrl = `https://${req.get('host')}/pdfs/${filename}`
 
     // 3. Enviar correo (si falla, NO detiene el proceso)
     if (quoteData.client.email) {
