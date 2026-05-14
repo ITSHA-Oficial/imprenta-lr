@@ -1,7 +1,6 @@
 const nodemailer = require('nodemailer')
 
 async function sendQuoteEmail(pdfBuffer, clientEmail) {
-  // Si no hay credenciales configuradas, simplemente se omite el envío
   if (!process.env.EMAIL_FROM || !process.env.EMAIL_PASS) {
     console.log('ℹ️ Correo no configurado. Se omite el envío a', clientEmail)
     return false
@@ -9,11 +8,16 @@ async function sendQuoteEmail(pdfBuffer, clientEmail) {
 
   try {
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: 'smtp.gmail.com',
+      port: 587,
+      secure: false,
       auth: {
         user: process.env.EMAIL_FROM,
         pass: process.env.EMAIL_PASS,
       },
+      tls: {
+        rejectUnauthorized: false
+      }
     })
 
     const mailOptions = {
