@@ -53,7 +53,9 @@ function QuoteForm({ request, onSubmit, onBack }) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
+            disabled
+            placeholder="Próximamente"
+            className="w-full px-4 py-2 border border-gray-200 rounded-xl bg-gray-100 text-gray-400 cursor-not-allowed"
           />
         </div>
 

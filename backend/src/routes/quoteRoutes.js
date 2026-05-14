@@ -23,9 +23,10 @@ router.post('/', async (req, res) => {
 
     // 3. Enviar correo (si falla, NO detiene el proceso)
     if (quoteData.client.email) {
-      sendQuoteEmail(pdfBuffer, quoteData.client.email).catch(err => {
-        console.error('Error enviando correo:', err.message)
-      })
+      // CORREO DESACTIVADO TEMPORALMENTE - Reactivar cuando SendGrid esté configurado
+      // sendQuoteEmail(pdfBuffer, quoteData.client.email).catch(err => {
+      //   console.error('Error enviando correo:', err.message)
+      // })
     }
 
     // 4. Guardar en Google Sheets (no bloqueante)
